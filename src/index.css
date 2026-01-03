@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Roboto', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #ffffff;
+  color: #202124;
+}
+
+/* Google Keep-like scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #dadce0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #bdc1c6;
+}
+
+/* Note colors */
+.note-color-default { background-color: #ffffff; }
+.note-color-red { background-color: #f28b82; }
+.note-color-orange { background-color: #fbbc04; }
+.note-color-yellow { background-color: #fff475; }
+.note-color-green { background-color: #ccff90; }
+.note-color-teal { background-color: #a7ffeb; }
+.note-color-blue { background-color: #cbf0f8; }
+.note-color-darkblue { background-color: #aecbfa; }
+.note-color-purple { background-color: #d7aefb; }
+.note-color-pink { background-color: #fdcfe8; }
+.note-color-brown { background-color: #e6c9a8; }
+.note-color-gray { background-color: #e8eaed; }
+
+/* Selection color */
+::selection {
+  background-color: #aecbfa;
+}
+
+/* Focus visible styles */
+:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+/* Masonry grid */
+.masonry-grid {
+  display: flex;
+  margin-left: -8px;
+  width: auto;
+}
+
+.masonry-grid-column {
+  padding-left: 8px;
+  background-clip: padding-box;
+}
+
+/* Checkbox styling */
+.checklist-item input[type="checkbox"] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #5f6368;
+  border-radius: 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checklist-item input[type="checkbox"]:checked {
+  background-color: #5f6368;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+  background-size: 14px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.checklist-item.checked .checklist-text {
+  text-decoration: line-through;
+  color: #80868b;
+}
+
+/* PWA install prompt */
+@media (display-mode: standalone) {
+  .install-prompt {
+    display: none;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 600px) {
+  .note-grid {
+    columns: 1;
+  }
+}
+
+/* Prevent overscroll bounce on iOS */
+html {
+  overscroll-behavior: none;
+}
+
